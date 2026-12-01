@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         AeroGPT
 @namespace    aerogpt
-@version      4.0.3
+@version      4.1.0
 @description  Add cool aero effects to chatgpt cause why not
 @preprocessor uso
 @var          range  reflection-opacity  "Reflection Opacity"  [0.4, 0, 1, 0.05]
@@ -22,8 +22,8 @@
 
     
      /* Chat message typing box */
-    div[class^="ComposerLayoutRoot"],
-    div[class^="ComposerLayoutBody"],
+    div[data-composer-body],
+    div[data-composer-dark],
     
      /* menus */
     div[role="menu"],
@@ -34,10 +34,11 @@
     
     /* plugin suggestion menu */
     .composer-home-top-menu,
-    div[class*="suggestionMenu-"],
+    div[class*="suggestion-menu"],
     
-    /* jump to bottom button */
+    /* jump to bottom arrow */
     button.group\/scroll-to-bottom,
+    button.group\/scroll-to-bottom:nth-child(1) > span:nth-child(1),
     
     /* Tooltips */
     div[role="tooltip"]
@@ -67,7 +68,13 @@
     div[class*="justify-end"][class*="border-t"],
     
     /* top bar buttons */
-    div[class*="browser:bg-surface"]
+    div[class*="browser:bg-surface"],
+    
+    /* fog fade thing inside the message composer */
+    .A8ZvKVlK::before,
+    
+    /* fog fade thing at the bottom of the screen */
+    .A8ZvKVlK::after
     {
         background: transparent !important;
     }
@@ -80,7 +87,7 @@
     
     /* less obnoxiously colored codeblocks */
     div[data-code-block="true"],
-    div[class*="StickyActionBar-"]
+    div[data-markdown-copy="exclude"]
     {
         background: rgb(17, 17, 17)
     }
@@ -103,10 +110,10 @@
     }
     
     /* Reflections */
-    [class^="ComposerLayoutRoot"]::before,
+    div[data-composer-dark]::before,
     div[role="menu"]::before,
     .codex-dialog::before,
-    div[class*="suggestionMenu-"]::before
+    div[class*="suggestion-menu"]::before
 /*     .group\/titlebar::before */
     {
         pointer-events: none;
