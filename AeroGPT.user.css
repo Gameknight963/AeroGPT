@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         AeroGPT
 @namespace    aerogpt
-@version      4.1.0
+@version      4.1.1
 @description  Add cool aero effects to chatgpt cause why not
 @preprocessor uso
 @var          range  reflection-opacity  "Reflection Opacity"  [0.4, 0, 1, 0.05]
@@ -87,7 +87,8 @@
     
     /* less obnoxiously colored codeblocks */
     div[data-code-block="true"],
-    div[data-markdown-copy="exclude"]
+    /* codeblock header */
+    div[data-markdown-copy="exclude"][contenteditable="false"]
     {
         background: rgb(17, 17, 17)
     }
